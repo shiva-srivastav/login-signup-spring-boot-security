@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "fa3ff31e-1a20-4cc6-bb4c-2a1eb91b84bb",
+    "name": "Spring Boot Security (Admin, Seller, Buyer)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Signup, Login, and Role-based Access for Spring Boot with Spring Security."
+  },
+  "item": [
+    {
+      "name": "Signup - ADMIN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin1\",\n  \"email\": \"admin1@example.com\",\n  \"password\": \"password\",\n  \"role\": \"ADMIN\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/signup",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Signup - SELLER",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"seller1\",\n  \"email\": \"seller1@example.com\",\n  \"password\": \"password\",\n  \"role\": \"SELLER\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/signup",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Signup - BUYER",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"buyer1\",\n  \"email\": \"buyer1@example.com\",\n  \"password\": \"password\",\n  \"role\": \"BUYER\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/signup",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Login (Form Authentication)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "admin1"
+            },
+            {
+              "key": "password",
+              "value": "password"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": ["{{base_url}}"],
+          "path": ["login"]
+        }
+      }
+    },
+    {
+      "name": "ADMIN - /admin/hello",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/hello",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "hello"]
+        }
+      }
+    },
+    {
+      "name": "SELLER - /seller/hello",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/seller/hello",
+          "host": ["{{base_url}}"],
+          "path": ["seller", "hello"]
+        }
+      }
+    },
+    {
+      "name": "BUYER - /buyer/hello",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/buyer/hello",
+          "host": ["{{base_url}}"],
+          "path": ["buyer", "hello"]
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
